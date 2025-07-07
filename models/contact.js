@@ -9,6 +9,11 @@ const contactSchema = new mongoose.Schema({
   message: { type: String, required: true },
   compnayName: { type: String },
   createdAt: { type: Date, default: Date.now },
+status: {
+  type: String,
+  enum: ['complete', 'incomplete'],
+  default: 'incomplete'
+}
 });
 
 export default mongoose.model("Contact", contactSchema);

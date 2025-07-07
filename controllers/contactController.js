@@ -29,3 +29,45 @@ export const getLeads = async (req, res) => {
   }
 };
 
+
+
+export const updateLeadStatus = async (req, res) => {
+  const { id } = req.params;
+  const { status } = req.body;
+
+
+  const allowedStatuses = ['complete', 'incomplete'];
+  if (!allowedStatuses.includes(status)) {
+    return res.status(400).json({
+      success: false,
+      message: `Invalid status. Allowed values are: ${allowedStatuses.join(', ')}`,
+    });
+  }
+
+  try {
+    const updatedLead = await contact.findByIdAndUpdate(
+      id,
+      { status },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedLead) {
+      return res.status(404).json({
+        success: false,
+        message: "Job not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Job status updated successfully",
+      data: updatedLead,
+    });
+  } catch (error) {
+    console.error("Error updating job status:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+    });
+  }
+};
