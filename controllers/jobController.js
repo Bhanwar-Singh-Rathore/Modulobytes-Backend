@@ -3,7 +3,7 @@ import Job from "../models/job.js";
 
 export const getAllJobs = async (req, res) => {
   try {
-    const jobs = await Job.find();
+    const jobs = await Job.find({ status: "active" });
     res.status(200).json({
       success: true,
       count: jobs.length,
@@ -34,7 +34,7 @@ export const CreateJobs = async (req, res) => {
   }
 };
 
-export const updateJob = async (req, res) => {  
+export const updateJob = async (req, res) => {
   const { id } = req.params;
   const updatedData = req.body;
 
