@@ -1,3 +1,4 @@
+import Application from "../models/jobApplication.js";
 export const createApplication = async (req, res) => {
   try {
     const {
