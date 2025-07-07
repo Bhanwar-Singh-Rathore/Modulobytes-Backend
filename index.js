@@ -5,6 +5,7 @@ import contactRoutes from "./routes/contactRoutes.js";
 import subscribeRoutes from "./routes/subscribeRoutes.js";
 import signup from "./routes/userRoutes.js";
 import companyDetialRoutes from "./routes/companyDetailRoutes.js";
+import jobApplicationRoutes from "./routes/jobApplicationRoutes.js";
 
 const app = express();
 app.use(cors());
@@ -17,6 +18,7 @@ app.use("/api/v1", contactRoutes);
 app.use("/api/v1", subscribeRoutes);
 app.use("/api/v1", signup);
 app.use('/api/v1',companyDetialRoutes)
+app.use('/api/v1',jobApplicationRoutes)
 
 app.get("/", (req, res) => {
   res.send("API Running");
