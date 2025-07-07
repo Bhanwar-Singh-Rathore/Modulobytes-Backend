@@ -14,7 +14,19 @@ export const getAllJobs = async (req, res) => {
     res.status(500).json({ success: false, message: "Server Error" });
   }
 };
-
+export const getAllJobsAdmin = async (req, res) => {
+  try {
+    const jobs = await Job.find();
+    res.status(200).json({
+      success: true,
+      count: jobs.length,
+      data: jobs,
+    });
+  } catch (error) {
+    console.error("Error fetching jobs:", error);
+    res.status(500).json({ success: false, message: "Server Error" });
+  }
+};
 export const CreateJobs = async (req, res) => {
   const jobData = req.body;
   const user_id = AuthId(req);
