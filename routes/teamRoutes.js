@@ -1,0 +1,15 @@
+import express from "express";
+import multer from "multer";
+import {
+  createTeamMember,
+  getAllTeamMembers,
+} from "../controllers/teamController.js";
+
+const upload = multer({ dest: "uploads/" });
+
+const router = express.Router();
+
+router.post("/team", upload.single("image"), createTeamMember);
+router.get("/team", getAllTeamMembers);
+
+export default router;
