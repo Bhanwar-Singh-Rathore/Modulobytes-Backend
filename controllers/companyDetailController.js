@@ -62,7 +62,7 @@ export const GetCompanyDetails = async (req, res) => {
 };
 
 
-const UpdateCompanyDetailsById = async (req, res) => {
+export const UpdateCompanyDetailsById = async (req, res) => {
   const { companyId } = req.params;
   const updatedData = req.body;
 
