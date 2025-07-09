@@ -43,7 +43,12 @@ const companyDetailsSchema = new Schema(
     companyLng: {
       type: Number,
     },
-    socialLinks: [{ type: String }],
+    socialLinks: [
+      {
+        platform: { type: String },
+        url: { type: String },
+      },
+    ],
     user_id: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

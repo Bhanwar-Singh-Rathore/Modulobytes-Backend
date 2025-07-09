@@ -62,12 +62,18 @@ export const GetCompanyDetails = async (req, res) => {
 };
 
 
-
-export const UpdateCompanyDetailsById = async (req, res) => {
+const UpdateCompanyDetailsById = async (req, res) => {
   const { companyId } = req.params;
   const updatedData = req.body;
 
   try {
+    // Ensure socialLinks is properly formatted
+    if (updatedData.socialLinks) {
+      updatedData.socialLinks = updatedData.socialLinks.filter(link => 
+        link.url && link.url.trim() !== ''
+      );
+    }
+
     const updatedCompany = await CompanyDetail.findByIdAndUpdate(
       companyId,
       { $set: updatedData },
@@ -94,7 +100,3 @@ export const UpdateCompanyDetailsById = async (req, res) => {
     });
   }
 };
-
-
-
-
