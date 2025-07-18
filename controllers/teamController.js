@@ -44,3 +44,46 @@ export const getAllTeamMembers = async (req, res) => {
       .json({ message: "Error fetching members", error: error.message });
   }
 };
+
+
+
+export const updateTeamMember = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { name, designation } = req.body;
+    const file = req.file;
+
+    if (!id || (!name && !designation && !file)) {
+      return res.status(400).json({ message: "Nothing to update" });
+    }
+
+    const updateData = {};
+
+    if (name) updateData.name = name;
+    if (designation) updateData.designation = designation;
+
+    if (file) {
+      const base64Image = fs.readFileSync(file.path, { encoding: "base64" });
+      const mimeType = file.mimetype;
+      const fullBase64 = `data:${mimeType};base64,${base64Image}`;
+      updateData.image = fullBase64;
+
+      // Remove temp uploaded file
+      fs.unlinkSync(file.path);
+    }
+
+    const updatedMember = await Team.findByIdAndUpdate(id, updateData, {
+      new: true,
+    });
+
+    if (!updatedMember) {
+      return res.status(404).json({ message: "Team member not found" });
+    }
+
+    res.status(200).json({ message: "Team member updated", data: updatedMember });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ message: "Error updating team member", error: error.message });
+  }
+};

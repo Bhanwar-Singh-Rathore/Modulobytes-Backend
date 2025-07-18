@@ -10,6 +10,7 @@ const upload = multer({ dest: "uploads/" });
 const router = express.Router();
 
 router.post("/team", upload.single("image"), createTeamMember);
+router.put('/team/:id', upload.single('image'), updateTeamMember);
 router.get("/team", getAllTeamMembers);
 
 export default router;
