@@ -87,3 +87,22 @@ export const updateTeamMember = async (req, res) => {
       .json({ message: "Error updating team member", error: error.message });
   }
 };
+
+export const deleteTeamMember = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const deletedMember = await Team.findByIdAndDelete(id);
+
+    if (!deletedMember) {
+      return res.status(404).json({ message: "Team member not found" });
+    }
+
+    res.status(200).json({ message: "Team member deleted successfully" });
+  } catch (error) {
+    res.status(500).json({
+      message: "Error deleting team member",
+      error: error.message,
+    });
+  }
+};
