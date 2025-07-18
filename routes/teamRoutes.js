@@ -3,6 +3,7 @@ import multer from "multer";
 import {
   createTeamMember,
   getAllTeamMembers,
+  updateTeamMember,
 } from "../controllers/teamController.js";
 
 const upload = multer({ dest: "uploads/" });
