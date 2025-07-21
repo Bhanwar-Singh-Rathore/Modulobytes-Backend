@@ -6,11 +6,16 @@ const applicationSchema = new mongoose.Schema({
     required: true,
   },
   name: { type: String, required: true },
-   email: { type: String, required: true, unique: true },
+  email: { type: String, required: true, unique: true },
   phoneNo: { type: Number, required: true, unique: true },
   yearsofExperience: { type: String },
   coverLetter: { type: String },
   resumeLink: { type: String },
+  resumeFile: {
+    data: { type: Buffer },
+    contentType: { type: String },
+    fileName: { type: String },
+  },
   message: { type: String },
   appliedAt: { type: Date, default: Date.now },
 });
