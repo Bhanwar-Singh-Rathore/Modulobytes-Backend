@@ -2,13 +2,46 @@ import SubscribeModel from "../models/subscribe.js";
 
 export const addSubscription = async (req, res) => {
   try {
-    const doc = await SubscribeModel.create({ email: req.body.email });
-    res.status(201).json({ success: true, data: doc });
+    const { email } = req.body;
+
+   
+    if (!email || typeof email !== "string") {
+      return res
+        .status(400)
+        .json({ success: false, message: "A valid email is required." });
+    }
+
+   
+    const existing = await SubscribeModel.findOne({ email: email.toLowerCase() });
+    if (existing) {
+      return res
+        .status(409) // Conflict
+        .json({ success: false, message: "This email is already subscribed." });
+    }
+
+   
+    const doc = await SubscribeModel.create({ email: email.toLowerCase() });
+    return res
+      .status(201)
+      .json({ success: true, message: "Subscription added!", data: doc });
+
   } catch (err) {
     console.error("Subscribe error:", err);
-    res.status(500).json({ success: false, message: "Server error" });
+
+ 
+    if (err.code === 11000) {
+      return res
+        .status(409)
+        .json({ success: false, message: "This email is already subscribed." });
+    }
+
+
+    return res
+      .status(500)
+      .json({ success: false, message: "Server error. Please try again later." });
   }
 };
+
 
 export const getAllSubscriptions = async (req, res) => {
   try {
