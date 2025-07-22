@@ -3,13 +3,14 @@ import Application from "../models/jobApplication.js";
 
 const upload = multer({
   limits: {
-    fileSize: 5 * 1024 * 1024, 
+    fileSize: 5 * 1024 * 1024,
   },
   fileFilter: (req, file, cb) => {
     if (
       file.mimetype === "application/pdf" ||
       file.mimetype === "application/msword" ||
-      file.mimetype === "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      file.mimetype ===
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
     ) {
       cb(null, true);
     } else {
@@ -27,7 +28,7 @@ const upload = multer({
 //       yearsofExperience,
 //       coverLetter,
 //       resumeLink,
-        
+
 //       message,
 //     } = req.body;
 
@@ -56,7 +57,6 @@ const upload = multer({
 //   }
 // };
 
-
 export const createApplication = async (req, res) => {
   try {
     // Handle file upload first
@@ -80,11 +80,10 @@ export const createApplication = async (req, res) => {
         return res.status(400).json({ error: "Required fields are missing." });
       }
 
-      // Prepare resume file data if uploaded
       let resumeFileData = null;
       if (req.file) {
         resumeFileData = {
-          data: req.file.buffer, // Binary data
+          data: req.file.buffer,
           contentType: req.file.mimetype,
           fileName: req.file.originalname,
         };

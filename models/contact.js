@@ -6,7 +6,7 @@ const contactSchema = new mongoose.Schema({
   email: { type: String, required: true },
   phoneNo: { type: String },
   serviceType: { type: String },
-  message: { type: String, required: true },
+  message: { type: String,},
   compnayName: { type: String },
   createdAt: { type: Date, default: Date.now },
 status: {
