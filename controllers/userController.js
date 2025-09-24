@@ -20,9 +20,6 @@ export const signup = async (req, res) => {
     const token = jwt.sign(
       { email: createUser.email, id: createUser._id },
       jwt_secret,
-      {
-        expiresIn: "7d",
-      }
     );
 
     res.status(201).json({
@@ -62,9 +59,6 @@ export const signin = async (req, res) => {
     const token = jwt.sign(
       { email: userFound.email, id: userFound._id },
       jwt_secret,
-      {
-        expiresIn: "7d",
-      }
     );
 
     res.status(200).json({

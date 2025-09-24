@@ -1,10 +1,10 @@
-// src/db/mongoose.js
+
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 
 dotenv.config();
 
-const mongoURI = process.env.DATABASE_URL || 'mongodb://localhost:27017/your-db-name';
+const mongoURI = process.env.DATABASE_URL ;
 
 mongoose.connect(mongoURI, {
   useNewUrlParser: true,

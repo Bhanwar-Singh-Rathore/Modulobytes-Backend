@@ -33,7 +33,7 @@ export const createTeamMember = async (req, res) => {
   }
 };
 
-// Get all team members
+
 export const getAllTeamMembers = async (req, res) => {
   try {
     const members = await Team.find();
@@ -68,7 +68,6 @@ export const updateTeamMember = async (req, res) => {
       const fullBase64 = `data:${mimeType};base64,${base64Image}`;
       updateData.image = fullBase64;
 
-      // Remove temp uploaded file
       fs.unlinkSync(file.path);
     }
 

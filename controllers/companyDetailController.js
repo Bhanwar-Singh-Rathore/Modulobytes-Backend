@@ -67,7 +67,7 @@ export const UpdateCompanyDetailsById = async (req, res) => {
   const updatedData = req.body;
 
   try {
-    // Ensure socialLinks is properly formatted
+   
     if (updatedData.socialLinks) {
       updatedData.socialLinks = updatedData.socialLinks.filter(link => 
         link.url && link.url.trim() !== ''

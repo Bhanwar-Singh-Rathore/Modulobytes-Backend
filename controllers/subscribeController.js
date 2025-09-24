@@ -15,7 +15,7 @@ export const addSubscription = async (req, res) => {
     const existing = await SubscribeModel.findOne({ email: email.toLowerCase() });
     if (existing) {
       return res
-        .status(409) // Conflict
+        .status(409)
         .json({ success: false, message: "This email is already subscribed." });
     }
 
