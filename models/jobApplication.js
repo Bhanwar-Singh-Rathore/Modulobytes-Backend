@@ -17,6 +17,11 @@ const applicationSchema = new mongoose.Schema({
     fileName: { type: String },
   },
   message: { type: String },
+  status: {
+      type: String,
+      enum: ["Pending", "Reviewed", "Interviewed", "Hired", "Rejected"],
+      default: "Pending",
+    },
   appliedAt: { type: Date, default: Date.now },
 });
 

@@ -6,15 +6,16 @@ import {
   getAllTeamMembers,
   updateTeamMember,
 } from "../controllers/teamController.js";
+import authenticate from "../middleware/index.js";
 
 const upload = multer({ dest: "uploads/" });
 
 const router = express.Router();
 
-router.post("/team", upload.single("image"), createTeamMember);
-router.put('/team/:id', upload.single('image'), updateTeamMember);
+router.post("/team", upload.single("image"),authenticate, createTeamMember);
+router.put('/team/:id', upload.single('image'),authenticate, updateTeamMember);
 router.get("/team", getAllTeamMembers);
-router.delete('/team/:id', deleteTeamMember);
+router.delete('/team/:id',authenticate, deleteTeamMember);
 
 
 export default router;

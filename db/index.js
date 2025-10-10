@@ -1,16 +1,15 @@
+import mongoose from "mongoose";
+import dotenv from "dotenv";
+let envFile = ".env";
+if (process.argv[2] === ":local") envFile = ".env.local";
 
-import mongoose from 'mongoose';
-import dotenv from 'dotenv';
+dotenv.config({ path: envFile });
 
-dotenv.config();
+const mongoURI = process.env.DATABASE_URL || process.env.MONGO_URI;
 
-const mongoURI = process.env.DATABASE_URL ;
-
-mongoose.connect(mongoURI, {
-  useNewUrlParser: true,
-
-})
-  .then(() => console.log('✔️ MongoDB connected via Mongoose'))
-  .catch(err => console.error('❌ MongoDB connection error:', err));
+mongoose
+  .connect(mongoURI)
+  .then(() => console.log(`✔️ MongoDB connected via Mongoose using ${envFile}`))
+  .catch(err => console.error("❌ MongoDB connection error:", err));
 
 export default mongoose;

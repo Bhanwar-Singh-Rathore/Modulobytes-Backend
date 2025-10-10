@@ -4,11 +4,12 @@ import {
   submitContactForm,
   updateLeadStatus,
 } from "../controllers/contactController.js";
+import authenticate from "../middleware/index.js";
 
 const router = express.Router();
 
 router.post("/contact", submitContactForm);
-router.get("/contact", getLeads);
-router.put("/contact/:id/status", updateLeadStatus);
+router.get("/contact",authenticate, getLeads);
+router.put("/contact/:id/status",authenticate, updateLeadStatus);
 
 export default router;
