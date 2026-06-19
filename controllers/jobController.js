@@ -16,7 +16,7 @@ export const getAllJobs = async (req, res) => {
 };
 export const getAllJobsAdmin = async (req, res) => {
   try {
-    const jobs = await Job.find();
+    const jobs = await Job.find().sort({ createdAt: -1 });;
     res.status(200).json({
       success: true,
       count: jobs.length,
@@ -29,8 +29,7 @@ export const getAllJobsAdmin = async (req, res) => {
 };
 export const CreateJobs = async (req, res) => {
   const jobData = req.body;
-  const user_id = AuthId(req);
-  console.log(user_id);
+  const user_id = await AuthId(req);
   try {
     const create = await Job.create({
       ...jobData,

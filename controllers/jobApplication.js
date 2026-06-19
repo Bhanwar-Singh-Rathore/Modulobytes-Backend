@@ -2,7 +2,9 @@ import multer from "multer";
 import Application from "../models/jobApplication.js";
 
 const upload = multer({
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: {
+    fileSize: 5 * 1024 * 1024,
+  },
   fileFilter: (req, file, cb) => {
     const allowedTypes = [
       "application/pdf",
@@ -42,17 +44,14 @@ export const createApplication = async (req, res) => {
             message: "Job, name, email, and phone number are required.",
           });
       }
-
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return res.status(400).json({ message: "Invalid email format." });
       }
-
       if (!/^\+?[0-9\s-]{7,15}$/.test(phoneNo)) {
         return res
           .status(400)
           .json({ message: "Invalid phone number format." });
       }
-
       const existingApp = await Application.findOne({
         $or: [{ email: email.trim().toLowerCase() }, { phoneNo }],
       });
@@ -143,7 +142,6 @@ export const updateApplicationStatus = async (req, res) => {
     if (!updatedApplication) {
       return res.status(404).json({ message: "Application not found." });
     }
-
     res.status(200).json({
       message: "Application status updated successfully.",
       data: updatedApplication,
@@ -154,20 +152,43 @@ export const updateApplicationStatus = async (req, res) => {
   }
 };
 
-
 export const getAllApplications = async (req, res) => {
   try {
-    const applications = await Application.find()
-      .populate("job")
-      .sort({ createdAt: -1 });
+    const { jobId, status } = req.query;
 
-    res.status(200).json({
+    const filter = {};
+    if (jobId) filter.job = jobId;
+    if (status) filter.status = status;
+
+    const applications = await Application.find(filter)
+      .populate({
+        path: "job",
+        select: "title description company location",
+      })
+      .sort({ createdAt: -1 })
+      .lean();
+
+    if (applications.length === 0) {
+      return res.status(404).json({
+        message: "No applications found for the given criteria.",
+        data: [],
+      });
+    }
+
+    return res.status(200).json({
       message: "Applications fetched successfully.",
       count: applications.length,
       data: applications,
+      filters: {
+        jobId: jobId || null,
+        status: status || null,
+      },
     });
   } catch (error) {
-    console.error("Error fetching applications:", error);
-    res.status(500).json({ message: "Internal server error." });
+    return res.status(500).json({
+      message: "Internal server error while fetching applications.",
+      error: error.message,
+    });
   }
 };
+

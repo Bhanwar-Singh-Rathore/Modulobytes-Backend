@@ -11,7 +11,6 @@ const router = express.Router();
 
 router.post("/subscribe", addSubscription);
 router.put("/subscribe", updateInterest);
-
 router.get("/subscribe",authenticate, getAllSubscriptions);
 
 export default router;

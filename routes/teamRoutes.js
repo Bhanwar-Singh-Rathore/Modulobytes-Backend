@@ -8,7 +8,9 @@ import {
 } from "../controllers/teamController.js";
 import authenticate from "../middleware/index.js";
 
-const upload = multer({ dest: "uploads/" });
+const upload = multer({
+  storage: multer.memoryStorage(),
+});
 
 const router = express.Router();
 
