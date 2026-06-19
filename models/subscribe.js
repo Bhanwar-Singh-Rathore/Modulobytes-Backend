@@ -8,6 +8,6 @@ const subscribeSchema = new Schema({
   interest: [{ type: String }],
 });
 
-const SubscribeModel = model("Subscribe", subscribeSchema);
+const SubscribeModel = model("Subscribers", subscribeSchema);
 
 export default SubscribeModel;

@@ -1,75 +1,22 @@
-import User from "../models/user.js";
-import jwt from "jsonwebtoken";
-
-const jwt_secret = "modulobytest@123seeYouSoon";
-
-export const signup = async (req, res) => {
-  const { email, password, name } = req.body;
-
-  try {
-    const userFound = await User.findOne({ email });
-
-    if (userFound) {
-      return res.status(409).json({
-        message: "Account already exists",
-      });
-    }
-
-    const createUser = await User.create({ email, password, name });
-
-    const token = jwt.sign(
-      { email: createUser.email, id: createUser._id },
-      jwt_secret,
-    );
-
-    res.status(201).json({
-      message: "Account created successfully",
-      token,
-    });
-  } catch (error) {
-    console.error("Signup error:", error);
-    res.status(500).json({
-      message: "Something went wrong",
-    });
-  }
-};
-
-
+import { loginWithKeycloak } from "../utils/keycloak.js";
 
 export const signin = async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    const userFound = await User.findOne({ email });
-
-    if (!userFound) {
-      return res.status(404).json({
-        message: "User not found. Please create an account first.",
-        success: false,
-      });
-    }
-
-    if (userFound.password !== password) {
-      return res.status(401).json({
-        message: "Invalid password",
-        success: false,
-      });
-    }
-
-    const token = jwt.sign(
-      { email: userFound.email, id: userFound._id },
-      jwt_secret,
-    );
+    const keycloakResponse = await loginWithKeycloak(email, password);
 
     res.status(200).json({
-      message: "User signed in successfully",
+      message: "User signed in successfully via Keycloak",
       success: true,
-      token,
+      token: keycloakResponse.access_token,
+      refresh_token: keycloakResponse.refresh_token,
+      expires_in: keycloakResponse.expires_in
     });
   } catch (error) {
-    console.error("Signin error:", error);
-    res.status(500).json({
-      message: "Something went wrong",
+    console.error("Signin error:", error.message);
+    res.status(401).json({
+      message: error.message || "Invalid credentials",
       success: false,
     });
   }

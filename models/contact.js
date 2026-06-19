@@ -16,4 +16,4 @@ status: {
 }
 });
 
-export default mongoose.model("Contact", contactSchema);
+export default mongoose.model("Leads", contactSchema);

@@ -18,6 +18,6 @@ const UserSchema = new Schema({
   name: { type: String },
 });
 
-const User = model("User", UserSchema);
+const User = model("Users", UserSchema);
 
 export default User;

@@ -1,8 +1,6 @@
-import jwt from "jsonwebtoken";
+import { verifyToken } from "../utils/keycloak.js";
 
-const jwt_secret = "modulobytest@123seeYouSoon";
-
-const AuthId = (req) => {
+const AuthId = async (req) => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -10,9 +8,8 @@ const AuthId = (req) => {
   }
   const token = authHeader.split(" ")[1];
   try {
-    const decoded = jwt.verify(token, jwt_secret);
-    const userId = decoded.id || decoded._id;
-    return userId;
+    const decoded = await verifyToken(token);
+    return decoded.sub || decoded.id || decoded._id;
   } catch (error) {
     console.error("Invalid token:", error.message);
     return null;

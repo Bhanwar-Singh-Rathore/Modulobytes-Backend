@@ -2,7 +2,7 @@ import AuthId from "../middleware/AuhtId.js";
 import CompanyDetail from "../models/compnayDetails.js";
 
 export const CreateCompanyDetails = async (req, res) => {
-  const user_id = AuthId(req);
+  const user_id = await AuthId(req);
   if (!user_id) {
     return res.status(401).json({
       message: "Unauthorized or invalid token",
@@ -67,9 +67,9 @@ export const UpdateCompanyDetailsById = async (req, res) => {
   const updatedData = req.body;
 
   try {
-   
+
     if (updatedData.socialLinks) {
-      updatedData.socialLinks = updatedData.socialLinks.filter(link => 
+      updatedData.socialLinks = updatedData.socialLinks.filter(link =>
         link.url && link.url.trim() !== ''
       );
     }
